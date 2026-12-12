@@ -69,13 +69,18 @@
     img.loading = 'lazy';
     img.decoding = 'async';
     img.alt = '';
-    img.width = 480;
-    img.height = vertical ? 853 : 270;
-    img.src = 'https://i.ytimg.com/vi/' + v.id + '/' + (vertical ? 'oar2' : 'maxresdefault') + '.jpg';
+    img.src = 'https://i.ytimg.com/vi/' + v.id + '/' + (vertical ? 'oar2' : 'hq720') + '.jpg';
+    img.addEventListener('load', function () {
+      if (img.dataset.fb) return;
+      if (img.naturalWidth && img.naturalWidth < 300) {
+        img.dataset.fb = '1';
+        img.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
+      }
+    });
     img.addEventListener('error', function () {
       if (img.dataset.fb) return;
       img.dataset.fb = '1';
-      img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+      img.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
     });
     return img;
   }
