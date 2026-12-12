@@ -74,13 +74,13 @@
       if (img.dataset.fb) return;
       if (img.naturalWidth && img.naturalWidth < 300) {
         img.dataset.fb = '1';
-        img.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
+        img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
       }
     });
     img.addEventListener('error', function () {
       if (img.dataset.fb) return;
       img.dataset.fb = '1';
-      img.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
+      img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
     });
     return img;
   }
